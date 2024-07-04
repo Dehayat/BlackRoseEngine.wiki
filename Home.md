@@ -34,7 +34,7 @@ You can run any of the following 3 projects:
 - [[Animator]]
 - [[AssetManager]]
 
-## Libraries used:
+## Libraries used
 - entt
 - sdl
 - ryml
