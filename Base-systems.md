@@ -1,5 +1,5 @@
 ## SdlContainer
-Contains Boilerplate code to setup and sdl window.
+Contains Boilerplate code to setup an sdl window.
 ## FileDialog
 Used for Open/Save file dialog.
 ## ReflectionSystem
