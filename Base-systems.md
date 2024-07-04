@@ -71,5 +71,20 @@ You can do the following:
 - `GetComponent`
 - `RemoveComponent`
 ## LevelLoader
+- Loads/Unloads level files.
+- Uses Yaml to serialize/deserialize the level.
+- Level is saved as a list of entities.
+- The entities are serialized by hierarchy level to guarantee that child entities are all always loaded after their parent entites.
 ## AssetStore
+The Asset store loads assets through asset packages. It loads 3 different types of assets:
+- Textures: Loaded using SDL_IMG into memory.
+- Animations: Loads plain text animation file created using the Animator tool and turns it into `Animation` object.
+- Scripts: Loads script as plain text to be executed when needed.
+
+`GetAsset` returns an `AssetHandle`. The asset handle holds the asset type and a pointer to the asset. This means that if for example a new package is loaded and an asset is replaced the existing asset handles will not be invalidated but replaced with the new asset.
+
 ## ProjectLoader
+- Create new project files.
+- Loads/Unloads project files.
+- Uses Yaml to serialize/deserialize the project.
+- When loaded loads all connected package files, and then loads the default level using the Level loader.
