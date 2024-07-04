@@ -1,3 +1,6 @@
+
+![image](https://github.com/Dehayat/BlackRoseEngine/assets/13918671/2f410075-8b9b-4c01-899b-c7ba9ce8252a)
+
 If you are running the game in release or debug mode then ``Game`` class is the entry point of the game engine.
 
 Otherwise it is the ``Editor`` class.
