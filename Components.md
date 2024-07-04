@@ -1,27 +1,27 @@
-### Disable Component
+## Disable Component
 Marks that an entity is disabled.
-### Animation Component
+## Animation Component
 Adds animaiton to an entity with a sprite component
-### Sprite Component
+## Sprite Component
 Renders an image on screen
 - color tints the image.
 - layer controls the order entities are renderered in
-### Input Component
+## Input Component
 send input events to an entity.
-### Transform Component
+## Transform Component
 holds entity position rotation and scale information.
-### Guid Component
+## Guid Component
 holds unique id of an entity and id of parent.
-### PhysicsBody Component
+## PhysicsBody Component
 Adds entity to physics simulation.
-### Camera Component
+## Camera Component
 Defines viewport for game.
 - marking as startCamera makes the game start with this camera.
-### Script Component
+## Script Component
 - add custom lua script to the entity.
-### SendEventsToParent Component
+## SendEventsToParent Component
 - sends all events directed at the entity to it's direct parent.
-### HitBox Component
+## HitBox Component
 - defines that an entity can interact with hitboxes.
-### HurtBox Component
+## HurtBox Component
 - defines that an entity can interact with hurtboxes.
