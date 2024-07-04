@@ -7,7 +7,7 @@ Every system is responsible for creating functionality by reading data data from
 
  The systems are divided into 3 categories:
  - [[Base systems]]: which handle mostly delaing with the operating system.
- - Low level systems: which are systems for creating features in the game.
+ - [[Low level systems]]: which are systems for creating features in the game.
  - Gameplay systems: which are systems that directly related to gameplay.
 ```mermaid
 flowchart LR
