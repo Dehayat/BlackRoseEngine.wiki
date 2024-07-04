@@ -33,3 +33,12 @@ You can run any of the following 3 projects:
 - [[GameEngine]]
 - [[Animator]]
 - [[AssetManager]]
+
+## Libraries used:
+- entt
+- sdl
+- ryml
+- Dear ImGui
+- box2d
+- glm
+- sol2
