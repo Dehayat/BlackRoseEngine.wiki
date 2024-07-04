@@ -37,8 +37,39 @@ ROSE_INIT_VARS(T)
 - `GetType` will return the Type of the variable
 - `GetVar` will return a void pointer to the variable of the supplied object.
 
+### Serialization
+It can be useful to have a default serializer because most components are serialized in a similar way and writing manual serilization can be tedious and error prone, so by exposing variables as serializable allows for default serialization.
 
+To use default serializaiton place the macro `ROSE_SER(TYPE)` into the component serialization funciton like so:
+    
+	void Serialize(ryml::NodeRef node) override
+	{
+		ROSE_SER(GUIDComponent);
+	}
+And to use default serilization is similar by placing the macro `ROSE_DESER(TYPE)` after setting the defaults:
+
+   	GUIDComponent(ryml::NodeRef& node)
+	{
+		this->id = GuidGenerator::New();
+		parentId = -1;
+		name = "New Entity";
+		parent = NoEntity();
+		ROSE_DESER(GUIDComponent);
+	}
 ## EntitySystem
+The Entity System holds is the point of contact when you want to access or modify and entity. It also owns the Level tree which is a hericichal representation of the entities in a level.
+
+You can do the following:
+- `CreateEntity`
+- `GetEntity` to get an entity by it's `Guid`
+- `GetEntityGuid` to get an entitie's `Guid`
+- `EntityExists` to check if an entity is valid
+- `DestroyEntity`
+- `DestroyAllEntities`
+- `EnableEntity`/`DisableEntity`
+- `CopyEntity` copies the entity with it's components and complete hierarchy
+- `GetComponent`
+- `RemoveComponent`
 ## LevelLoader
 ## AssetStore
 ## ProjectLoader
