@@ -6,7 +6,7 @@ The main reason why I decided to use this design is to standardize the proccesse
 Every system is responsible for creating functionality by reading data data from components, as well getting data from other sources, giving feedback to the player or updating component data.
 
  The systems are divided into 3 categories:
- - Base systems: which handle mostly delaing with the operating system.
+ - [[Base systems]]: which handle mostly delaing with the operating system.
  - Low level systems: which are systems for creating features in the game.
  - Gameplay systems: which are systems that directly related to gameplay.
 ```mermaid
