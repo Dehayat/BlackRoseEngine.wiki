@@ -16,6 +16,13 @@ And notifies entities of Entering/Exiting sensors, and sends a global event thro
 `EventBus::EmitEvent<PhysicsEvent>(contact, begin);`
 
 ## TransformSystem
+The transform system maintains the transform components validity and updates it when needed.
+### Creation
+When an transform component is added the tranfrom system calculates its transformation matrix with respect to it hierarchy.
+### Changing position/Rotation/Scale
+When the local rotation/position/scale is changed the global rotation/position/scale must be updated as well as the matrix and vice versa.
+### Changing parents
+When the parent of an entity is update, the matrix and local rotation/position/scale must be updated.
 ## ScriptSystem
 ## EntityEventSystem
 ## AnimationSystem
