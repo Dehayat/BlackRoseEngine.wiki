@@ -1,3 +1,4 @@
+
 ## PhysicsSystem
 The physics system is a wrapper around box2d. It simulates entities with a physicsbody component using a box2d world.
 When a physicsbody component is added to an entity the physics system is notified and it adds a physics body representing the component to the world.(unless it has a DisableComponent which means the entity is disabled).
@@ -24,6 +25,36 @@ When the local rotation/position/scale is changed the global rotation/position/s
 ### Changing parents
 When the parent of an entity is update, the matrix and local rotation/position/scale must be updated.
 ## ScriptSystem
+The sciprting system use sol3 to run lua scripts.
+When a scritp component is added to an entity, each attached script is loaded into a new sol state, then the state is injected with the following functions and class definitions:
+- `entity` type: to identify entities
+- `EntityEvent` type: holds event information:
+	- `name`: event name.
+	- `entity`: the entity which recieved the event.
+	- `target`: the target of an event used for collision events.
+	- `input_key`: key pressed or released, used for input events.
+- `vec2`: 2d vector.
+	- `x`: x component.
+	- `y`: y component.
+	- `+`: addition operator.
+	- `-`: subtraction operator.
+- `get_child(entity,name)`: Gets the direct child and entity with name.
+- `move(entity,x,y)` `move(entity,vec2)`: moves an entity's position.
+- `face(entity,direction)`: makes and entity face a direction using x scale.
+- `disable(entity)`
+	`enable(entity)`
+	`get_name(entity)`: gets the name of an entity.
+	`destroy(entity)`:
+	`find(name)`: tries to find an entity with no parent by name.
+	`get_position(entity)`: gets the position of an entity.
+	`no_entity()`: defines an invalid of non existant entity.
+
+Every Update the following is done:
+
+ 1. The setup function is called for each new script if it is found.
+ 2. The update function is called on each script if found.
+ 3. All the entities that were requested to be destroyed are destroyed.
+
 ## EntityEventSystem
 ## AnimationSystem
 ## RendererSystem
