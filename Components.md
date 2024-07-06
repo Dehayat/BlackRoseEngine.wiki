@@ -1,11 +1,29 @@
+
 ## Disable Component
 Marks that an entity is disabled.
+
+   	bool selfDisabled; //true if entity is marked as disabled
+	bool parentDisabled; // true if parent is disabled (if this is true enabling and disabling an entity are ignore)
+
 ## Animation Component
 Adds animaiton to an entity with a sprite component
+
+   	std::string animation; //The animation asset name
+   	
+   	//Not serialized
+	float currentAnimationTime;
+	int currentFrame;
+	float currentFrameTime;
+	bool justFinished;
+	bool isOver;
+	int nextEventIndex;
+	std::queue<std::string> eventQueue;
+
 ## Sprite Component
 Renders an image on screen
 - color tints the image.
 - layer controls the order entities are renderered in
+
 ## Input Component
 send input events to an entity.
 ## Transform Component
