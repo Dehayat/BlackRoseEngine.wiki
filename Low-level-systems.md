@@ -56,6 +56,10 @@ Every Update the following is done:
  3. All the entities that were requested to be destroyed are destroyed.
 
 ## EntityEventSystem
+Every frame the events queued for each entity are called (for example input, collision, animation).
+
+If the entity has a script component the event is sent the the attached scripts, otherwise if it has a sendEventsToParent component it will send the event to the parents attached scripts.
+
 ## AnimationSystem
 ## RendererSystem
 ## InputSystem
