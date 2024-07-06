@@ -64,6 +64,8 @@ If the entity has a script component the event is sent the the attached scripts,
 ## RendererSystem
 ## InputSystem
 ## TimeSystem
+The time system calculates the delta time between the current and the last frame, to be used in other systems. it limits the delta time to avoid any strange behaviour caused by having too long duration between 2 frames (for example by the physics engine).
 ## EventBus
+
 ## LevelTree
 ## DisableSystem
